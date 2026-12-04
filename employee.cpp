@@ -52,7 +52,7 @@ bool Employee::operator<(const Employee& other) const {
 }
 
 bool Employee::operator==(const Employee& other) const {
-    return salary_ == other.salary_;
+    return !(*this < other) && !(other < *this);
 }
 
 std::ostream& operator<<(std::ostream& out, const Employee& employee) {

@@ -3,7 +3,7 @@
 #include <ostream>
 #include <string>
 
-class Employee {
+class Employee final {
 public:
     explicit Employee(double salary);
     Employee(std::string name, std::string department, double salary);

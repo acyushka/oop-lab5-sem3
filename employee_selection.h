@@ -4,7 +4,7 @@
 #include <ostream>
 #include "employee.h"
 
-class EmployeeSelection {
+class EmployeeSelection final {
 public:
     // ---- Правило пяти ----
     EmployeeSelection();

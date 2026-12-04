@@ -6,7 +6,7 @@
 #include "employee_selection.h"
 #include "employee_selector.h"
 
-class EmployeeTree {
+class EmployeeTree final {
 public:
     EmployeeTree();
     EmployeeTree(const EmployeeTree& other) = delete;

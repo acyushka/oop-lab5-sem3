@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <utility>
 
-struct EmployeeTree::Node {
+struct EmployeeTree::Node final {
     explicit Node(const Employee& value) : employee(std::make_shared<const Employee>(value)) {}
 
     std::shared_ptr<const Employee> employee;

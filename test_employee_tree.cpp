@@ -51,7 +51,8 @@ TEST(EmployeeValue, CountsCopiedAndMovedObjects) {
         Employee moved(std::move(copy));
         EXPECT_EQ(Employee::live_count(), 3u);
         EXPECT_EQ(moved.name(), "Anna");
-        EXPECT_EQ(moved.salary(), 80000);
+        EXPECT_LE(moved.salary(), 80000.0);
+        EXPECT_GE(moved.salary(), 80000.0);
     }
     EXPECT_EQ(Employee::live_count(), 0u);
 }
@@ -74,7 +75,8 @@ TEST(EmployeeTreeBasics, FindsStoredEmployeeBySalary) {
     ASSERT_TRUE(found);
     EXPECT_EQ(found->name(), "Gleb");
     EXPECT_EQ(found->department(), "IT");
-    EXPECT_EQ(found->salary(), 70000);
+    EXPECT_LE(found->salary(), 70000.0);
+    EXPECT_GE(found->salary(), 70000.0);
 }
 
 TEST(EmployeeTreeBasics, MissingSalaryReturnsEmptyLink) {
@@ -298,7 +300,9 @@ TEST(EmployeeSelectionRuleOfFive, CopiesHaveIndependentArrays) {
     original.add(tree.find(Employee(110000)));
     ASSERT_EQ(copy.size(), 4u);
     ASSERT_FALSE(copy[3].expired());
-    EXPECT_EQ(copy[3].lock()->salary(), 60000);
+    const double copied_salary = copy[3].lock()->salary();
+    EXPECT_LE(copied_salary, 60000.0);
+    EXPECT_GE(copied_salary, 60000.0);
 
     EXPECT_TRUE(tree.remove(Employee(80000)));
     EXPECT_TRUE(original[1].expired());
